@@ -1,0 +1,287 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================
+   VIOLET OS 2029 — Cyberpunk Premium Design System
+   ========================================================== */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-violet-neon: var(--violet-neon);
+  --color-violet-deep: var(--violet-deep);
+  --color-neon-blue: var(--neon-blue);
+  --color-neon-pink: var(--neon-pink);
+  --color-obsidian: var(--obsidian);
+  --color-charcoal: var(--charcoal);
+  --color-navy-deep: var(--navy-deep);
+  --color-hud: var(--hud);
+
+  --font-display: "Orbitron", "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Rajdhani", "Inter", sans-serif;
+}
+
+:root {
+  --radius: 0.375rem;
+
+  /* Core surfaces */
+  --obsidian: oklch(0.08 0.02 280);
+  --charcoal: oklch(0.13 0.03 280);
+  --navy-deep: oklch(0.16 0.07 275);
+  --hud: oklch(0.22 0.09 290);
+
+  /* Neon accents */
+  --violet-neon: oklch(0.65 0.28 305);
+  --violet-deep: oklch(0.42 0.24 300);
+  --neon-blue: oklch(0.72 0.20 240);
+  --neon-pink: oklch(0.72 0.27 350);
+
+  /* Mapped shadcn tokens */
+  --background: oklch(0.08 0.02 280);
+  --foreground: oklch(0.96 0.02 290);
+  --card: oklch(0.13 0.04 285 / 0.65);
+  --card-foreground: oklch(0.96 0.02 290);
+  --popover: oklch(0.10 0.03 285);
+  --popover-foreground: oklch(0.96 0.02 290);
+  --primary: oklch(0.65 0.28 305);
+  --primary-foreground: oklch(0.08 0.02 280);
+  --secondary: oklch(0.22 0.09 290 / 0.6);
+  --secondary-foreground: oklch(0.96 0.02 290);
+  --muted: oklch(0.18 0.05 285 / 0.5);
+  --muted-foreground: oklch(0.72 0.05 290);
+  --accent: oklch(0.72 0.27 350);
+  --accent-foreground: oklch(0.08 0.02 280);
+  --destructive: oklch(0.65 0.27 25);
+  --destructive-foreground: oklch(0.98 0.02 0);
+  --border: oklch(0.65 0.28 305 / 0.22);
+  --input: oklch(0.65 0.28 305 / 0.25);
+  --ring: oklch(0.65 0.28 305);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse at 20% 0%, oklch(0.42 0.24 300 / 0.25), transparent 60%),
+      radial-gradient(ellipse at 80% 100%, oklch(0.72 0.27 350 / 0.18), transparent 55%),
+      linear-gradient(180deg, oklch(0.08 0.02 280), oklch(0.05 0.02 275));
+    min-height: 100vh;
+  }
+  h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: 0.02em; }
+  ::selection { background: var(--violet-neon); color: var(--obsidian); }
+}
+
+/* Fonts via google */
+@font-face { font-family: "Orbitron"; font-display: swap; src: local("Orbitron"); }
+
+/* ===== Utilities ===== */
+
+@utility glass-panel {
+  background: linear-gradient(135deg,
+    oklch(0.13 0.04 285 / 0.7),
+    oklch(0.10 0.03 280 / 0.55));
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid oklch(0.65 0.28 305 / 0.25);
+  box-shadow:
+    0 0 0 1px oklch(0.65 0.28 305 / 0.08) inset,
+    0 10px 40px -10px oklch(0.05 0.02 280 / 0.8),
+    0 0 30px -10px oklch(0.65 0.28 305 / 0.25);
+}
+
+@utility neon-border {
+  border: 1px solid oklch(0.65 0.28 305 / 0.5);
+  box-shadow:
+    0 0 12px oklch(0.65 0.28 305 / 0.4),
+    inset 0 0 12px oklch(0.65 0.28 305 / 0.1);
+}
+
+@utility neon-text {
+  color: oklch(0.85 0.20 305);
+  text-shadow:
+    0 0 8px oklch(0.65 0.28 305 / 0.8),
+    0 0 20px oklch(0.65 0.28 305 / 0.4);
+}
+
+@utility neon-text-pink {
+  color: oklch(0.85 0.25 350);
+  text-shadow:
+    0 0 8px oklch(0.72 0.27 350 / 0.8),
+    0 0 20px oklch(0.72 0.27 350 / 0.4);
+}
+
+@utility neon-text-blue {
+  color: oklch(0.85 0.18 240);
+  text-shadow:
+    0 0 8px oklch(0.72 0.20 240 / 0.8),
+    0 0 20px oklch(0.72 0.20 240 / 0.4);
+}
+
+@utility hud-corner {
+  position: relative;
+}
+@utility scanline {
+  position: relative;
+  overflow: hidden;
+}
+
+@utility btn-hud {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: oklch(0.96 0.02 290);
+  background: linear-gradient(135deg,
+    oklch(0.42 0.24 300 / 0.35),
+    oklch(0.22 0.09 290 / 0.4));
+  border: 1px solid oklch(0.65 0.28 305 / 0.5);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+@utility btn-hud-hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow:
+    0 0 24px oklch(0.65 0.28 305 / 0.6),
+    0 8px 30px -10px oklch(0.65 0.28 305 / 0.6);
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+@keyframes pulse-neon {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 30px oklch(0.65 0.28 305 / 0.55)); }
+  50% { transform: scale(1.012) translateY(-6px); filter: drop-shadow(0 0 50px oklch(0.65 0.28 305 / 0.85)); }
+}
+@keyframes rain {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  41% { opacity: 1; }
+  42% { opacity: 0.5; }
+  43% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.7; }
+  94% { opacity: 1; }
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes grid-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+.animate-breathe { animation: breathe 6s ease-in-out infinite; }
+.animate-float-soft { animation: float-soft 5s ease-in-out infinite; }
+.animate-pulse-neon { animation: pulse-neon 2.4s ease-in-out infinite; }
+.animate-flicker { animation: flicker 5s linear infinite; }
+.animate-ticker { animation: ticker 40s linear infinite; }
+
+/* Cursor trail */
+.violet-trail-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 9999px;
+  background: var(--violet-neon);
+  box-shadow: 0 0 12px var(--violet-neon), 0 0 24px var(--neon-pink);
+  pointer-events: none;
+  animation: trail-fade 0.9s ease-out forwards;
+}
+@keyframes trail-fade {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.2) translateY(8px); }
+}
+
+/* Enhanced button hover */
+.btn-hud:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 0 24px oklch(0.65 0.28 305 / 0.7),
+    0 12px 30px -10px oklch(0.65 0.28 305 / 0.6),
+    inset 0 0 12px oklch(0.65 0.28 305 / 0.2);
+  border-color: oklch(0.85 0.20 305);
+}
+.btn-hud:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Violet eye blink */
+@keyframes eye-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  94%, 98% { transform: scaleY(0.05); }
+}
+.violet-eye-mask {
+  animation: eye-blink 5.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: oklch(0.10 0.03 280); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, oklch(0.65 0.28 305), oklch(0.72 0.27 350));
+  border-radius: 4px;
+}
+
+/* Keep academy headings legible inside narrow workspaces. */
+h1, h2, h3, h4 { letter-spacing: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

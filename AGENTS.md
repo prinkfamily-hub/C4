@@ -1,0 +1,11 @@
+# Architecture rules
+- Keep the existing browser-local storage keys and normalize legacy records on read; this update must preserve user logs without introducing backend changes.
+- Academic missions and study schedules share TaskItem records in the planner store so links, statuses, and dates stay consistent.
+- Store topic lectures alongside legacy chapter lectures and aggregate both so existing study records are not lost.
+- Use the existing HUD tokens and shared Button for new academic controls to preserve the visual theme.
+- Keep one persisted learning record in src/lib/english-store.ts as the only writer of English progress; screens read its derived selectors instead of keeping their own copies, so legacy word lists migrate in on read.
+- Run tests with `bun test` and `bun:test` imports; keep @types/bun and the bun entry in tsconfig types so test files typecheck.
+- Keep skill workouts in a dedicated English workspace using the shared learning store; commit writing and its completed activity together to prevent split histories. Browser recordings are temporary and downloadable, while transcripts and self-assessments persist.
+- Derive lesson stages, revision recommendations, and level eligibility in the browser-safe learning engine; persist evidence, review responses, errors, and resources through the existing learning store so legacy saves remain intact.
+- Keep authored curriculum content separate from learner-editable lesson overrides; sharing stable lesson identifiers preserves progress when content changes.
+- Keep English shell navigation controlled by the existing index route and reuse Academy and workout components, so all destinations share the same saved learning record.
